@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Deployment Fixer",
-  "repository": "contentsweep-deployment-fixer",
+  "repository": "deployment-fixer",
   "plugin": "contentsweep-deployment-fixer",
   "skill": "review-fastapi-deployment",
   "skill_path": "skills/review-fastapi-deployment/SKILL.md",
@@ -46,7 +46,7 @@
     "local_only": true
   },
   "owned_skill_files": {
-    "SKILL.md": "5fb43defb82fe85ce290754d21545f018c99c85b2fb75a82c957915d9bb07f7e",
+    "SKILL.md": "de56bd4704d0ccecfa24cb28d33d3059e14b9b9fb6f589d38eddff05d66ec7d5",
     "references/hosted-workflow.md": "5cef7548bdb31b5c5b1d155c3f1a73d515e11f106724c6526856141e116c3e75",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
@@ -87,7 +87,7 @@
     "source_base_commit": "133f61f6e5f282b7a973cc189d425293960644af",
     "files": {
       "AGENT_PROMPT.md": "58a433d37fa578f3829b2df008d5b0cee38af012373b49ce94112a87749cab1c",
-      "README.md": "d730cee55a31fff244d05c411a9dbbaf68f224532cd3da91c971d99ce5034ff5",
+      "README.md": "d8d6ebd30efa544e07b9da2430c5aaaf8ff49e17540424ea2b06523d60af3402",
       "agent-evidence.json": "153b98eb00b9d85f2447551aea6eebb7335a202947a721e19e7c437de4011c98",
       "expected.json": "11869b2c609d498a02fb2b8b5e4fe48e5d15cc73fca3a86f7279eba727bc80ab",
       "fixtures/blocked/bundle.json": "8c35fe03371254d99948a9e26c0aff72564c66613ce8e87dad40f23e04ef22cc",
@@ -105,7 +105,7 @@
       "fixtures/supported/source/Dockerfile": "964c7c126cde9f80e91fd7c9d857d46ac56d9edc4876addd7fec4a20fb91f7b3",
       "fixtures/supported/source/app.py": "6b364fa31c6a086b9e7f20e925a7d9b4a850167fb63fa1e0b747d01dd81b0ae2",
       "fixtures/supported/source/requirements.txt": "e9af2913de609d1de45b2fbab270c5a77281543c4dab6d1dd182f221fd04f683",
-      "manifest.json": "279e6a81391ad6a79873b3a9a866e0e657bea8b984e65f4b8835d01b9117a1a5",
+      "manifest.json": "dcdfdde54fe0ebf12f71930d6a9c0c14a29c0b5e2b5fb8208e59f412b8be0242",
       "recorded/local-result.json": "c0b42a3222ce3001bb5fc97261e019e43923e1bd3aa84c2cc87d7e2612db4f03",
       "run.py": "2376130d1534c3a3122eac183c1e01ec9da050de9ac6045b9d4c790bde572aae",
       "transfer.py": "125aede5160f1f291daa86d6f183d1faf5b470a2ed503f945e79af995d86bd2b"
