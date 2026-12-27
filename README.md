@@ -1,5 +1,7 @@
 # Deployment Fixer integration
 
+[Sameagol Studios](https://sameagolstudios.com/deployment-fixer) · [Setup guide](https://sameagolstudios.com/deployment-fixer/docs) · [Sample run](https://sameagolstudios.com/deployment-fixer/demo)
+
 <!-- contentsweep-proven-capability:begin -->
 > Review a FastAPI container for ECS Express before anyone touches AWS.
 
@@ -57,13 +59,13 @@ The checked-in `examples/` contain owned synthetic inputs and qualified referenc
 Install this skill in the intended project, then choose the coding agents you use:
 
 ```sh
-npx skills add SameagolStudios/contentsweep-deployment-fixer --skill review-fastapi-deployment
+npx skills add SameagolStudios/deployment-fixer --skill review-fastapi-deployment
 ```
 
-For Claude Code, add the ContentSweep marketplace and install this product:
+For Claude Code, add the Sameagol Studios marketplace and install this product:
 
 ```sh
-claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/supplier-feed-examples
 claude plugin install contentsweep-deployment-fixer@contentsweep
 ```
 
