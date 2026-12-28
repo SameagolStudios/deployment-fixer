@@ -1,6 +1,8 @@
 # Deployment Fixer integration
 
-[Sameagol Studios](https://sameagolstudios.com/deployment-fixer) · [Setup guide](https://sameagolstudios.com/deployment-fixer/docs) · [Sample run](https://sameagolstudios.com/deployment-fixer/demo)
+[Sameagol Studios](https://sameagolstudios.com/deployment-fixer) · [Setup guide](https://sameagolstudios.com/deployment-fixer/docs) · [Sample run](https://sameagolstudios.com/deployment-fixer/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/deployment-fixer/demo/demo.zip)
+
+The Studio sample uses synthetic data and needs no account. Studio signup is private. The hosted instructions below apply to existing organizations. Keep credentials on the service that issued them.
 
 <!-- contentsweep-proven-capability:begin -->
 > Review a FastAPI container for ECS Express before anyone touches AWS.
@@ -11,11 +13,11 @@ Read-only bounded static FastAPI assessment. No imports, builds, cloud credentia
 
 The demo shows reload and root-user blockers with file evidence, a supported assessment, and an unsupported stateful input without a hosted debit.
 
-[Set up the handoff](https://mcp.contentsweep.ai/deployment-fixer/docs#workflow-handoff) · [Runnable workflow](https://mcp.contentsweep.ai/deployment-fixer/demos/fastapi-assessment) · [Recorded output](https://mcp.contentsweep.ai/deployment-fixer/demos/fastapi-assessment/expected.json)
+[Setup guide](https://sameagolstudios.com/deployment-fixer/docs) · [Workflow example](demo/README.md) · [Recorded output](demo/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 
-[Live offer](https://mcp.contentsweep.ai/deployment-fixer) · [workspace](https://mcp.contentsweep.ai/deployment-fixer/app) · [setup and privacy](https://mcp.contentsweep.ai/deployment-fixer/docs)
+[Product guide](https://sameagolstudios.com/deployment-fixer/docs) · [Existing workspace](https://mcp.contentsweep.ai/deployment-fixer/app)
 
 Assess bounded stateless FastAPI source/configuration and get evidence, gaps and an advisory ECS Express plan. Five trial plans per verified organization; $20/10 thereafter. A supported completed assessment consumes one plan even with blocking findings. Unsupported/incomplete/platform failures are free. Product wallets and caps are separate; no subscription or automatic replenishment.
 
@@ -85,7 +87,7 @@ Follow [client installation and recovery](CLIENTS.md). Native configuration exam
 
 Find FastAPI deployment blockers before granting AWS access.
 
-[Public walkthrough](https://mcp.contentsweep.ai/deployment-fixer/demos/fastapi-assessment) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
+[Sample walkthrough](https://sameagolstudios.com/deployment-fixer/demo) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->
