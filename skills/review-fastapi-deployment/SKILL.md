@@ -25,7 +25,7 @@ Deliver the assessment verdict, evidence, unresolved gaps and advisory review ch
 
 A static assessment with file-linked blockers and a checklist of the remaining image, IAM and runtime prerequisites.
 
-[Example inputs, setup and recorded output](https://mcp.contentsweep.ai/deployment-fixer/docs#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/deployment-fixer/docs) · [Sample inputs and results](https://sameagolstudios.com/deployment-fixer/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/deployment-fixer/demo/demo.zip)
 
 [Run the FastAPI release preflight](https://github.com/SameagolStudios/deployment-fixer#fastapi-release-preflight)
 
