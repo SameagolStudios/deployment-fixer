@@ -33,6 +33,42 @@ python3.12 -m venv .venv-deployment-fixer
 
 Example paths refer to the prepared distribution bundle. Local MCP command: `.venv-deployment-fixer/bin/deployfixer-mcp`; sole tool: `plan_deployment_readonly`. Local analysis is free and requires no organization key. In this local-only wheel, a complete assessment exits 0 even when its JSON verdict is `blocked`; incomplete analysis exits 5. Inspect the verdict and coverage. This wheel contains no hosted billing or AWS execution adapter.
 
+## Why does a FastAPI health check fail when the deployment plan says ready?
+
+Start with the container port and the server command. Imagine a health check that targets port 8000. This Dockerfile documents 8000, but its command asks Uvicorn to listen on 9000.
+
+```dockerfile
+EXPOSE 8000
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "9000"]
+```
+
+[Docker's EXPOSE instruction](https://docs.docker.com/reference/dockerfile/#expose) documents the intended port. It does not publish a port or set the application's listener. [Uvicorn's port setting](https://uvicorn.dev/settings/) controls the listener in this command. If the service is meant to use 8000, review changing the final argument to `"8000"`. Confirm the actual service target and any runtime overrides first.
+
+### Try four local checks
+
+For a recorded assessment, see the [Sameagol Studios sample](https://sameagolstudios.com/deployment-fixer/demo). For the four live local checks below, use the wheel installation above. From the root of this examples repository, run the [Python example](demo/compare_ports.py). It uses the local `plan_deployment_readonly` MCP tool on four synthetic folders that it creates and removes. It makes no cloud requests, builds no image and starts no application. Tested with Python 3.12, Deployment Fixer 1.0.0 and MCP 2.3.0.
+
+```sh
+.venv-deployment-fixer/bin/python demo/compare_ports.py
+```
+
+The columns show the case, planner verdict, plan port, Uvicorn port and the example's review decision.
+
+```text
+aligned | plan_ready | 8000 | 8000 | test runtime
+mismatch | plan_ready | 8000 | 9000 | hold: ports differ
+implicit | plan_ready | 8000 | 8000 | check: no EXPOSE
+reload | blocked | 8000 | 8000 | hold: blocked
+```
+
+The example supplies the last column. The planner reports `plan_ready` for the first three cases. The third omits `EXPOSE`, so 8000 in the plan is a default. The fourth uses `--reload` and remains blocked even though the ports match. These comparisons assume one Dockerfile and one explicit Uvicorn command.
+
+### What to hand off
+
+Check `metadata.assessment_complete` before using the verdict. If analysis is incomplete, stop and inspect the reported issues. For a complete report, compare `container_port` and `start_command` under `metadata.deployment_plan.application` with the Dockerfile and service configuration. Keep other findings in the review, including the mutable base image in this example.
+
+The recorded route is `/health`. The planner reports `health_runtime_verified: false`. Before release, test the built image at the intended port and path with the intended runtime settings. Record the image identity, target and observed response. See the [FastAPI predeployment checklist for ECS Express Mode](https://builder.aws.com/content/3NvOuUAjfb4mE9SJy5N3ZmQ0RU2/a-fastapi-predeployment-checklist-for-ecs-express-mode).
+
 ## Hosted API/MCP
 
 Verified-email signup, product activation and an organization key are required. Connect Streamable HTTP MCP to `https://mcp.contentsweep.ai/v1/deployment-fixer/mcp/` with `X-API-Key` or a bearer organization key. Never put credentials in a URL.
