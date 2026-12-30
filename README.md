@@ -69,6 +69,25 @@ Check `metadata.assessment_complete` before using the verdict. If analysis is in
 
 The recorded route is `/health`. The planner reports `health_runtime_verified: false`. Before release, test the built image at the intended port and path with the intended runtime settings. Record the image identity, target and observed response. See the [FastAPI predeployment checklist for ECS Express Mode](https://builder.aws.com/content/3NvOuUAjfb4mE9SJy5N3ZmQ0RU2/a-fastapi-predeployment-checklist-for-ecs-express-mode).
 
+## Can I use this FastAPI deployment plan for a stateful service?
+
+Check the scope of the assessment before acting on the suggested settings. The [Deployment Fixer sample ZIP](https://sameagolstudios.com/deployment-fixer/demo) contains two small applications with a health route. One also imports a database client.
+
+Run this Python 3 comparison next to the extracted `fixtures` directory. It reads static reports. It never builds a container or contacts AWS.
+
+```python
+import json
+from pathlib import Path
+for case in ("stateful-unsupported", "supported"):
+    report = json.loads(Path("fixtures", case, "report.json").read_text())
+    app = report["assessment"]["metadata"]["deployment_plan"]["application"]
+    print(case, app["stateful"], report["verdict"], report["configuration_gaps"])
+```
+
+The first line shows `True unsupported ['image_uri']`. Open the corresponding `source/app.py` and look for `import psycopg`. That signal takes this sample outside the supported scope. It cannot tell you where a real application stores its data.
+
+The supported control shows `False plan_ready ['image_uri']`. Both lack an image identifier. Supplying one would still leave the first application’s state question open. Document the state dependency and its recovery requirements for review. Keep the database code intact. A plan alone gives no evidence that an image was built or a service deployed.
+
 ## Hosted API/MCP
 
 Verified-email signup, product activation and an organization key are required. Connect Streamable HTTP MCP to `https://mcp.contentsweep.ai/v1/deployment-fixer/mcp/` with `X-API-Key` or a bearer organization key. Never put credentials in a URL.
