@@ -146,3 +146,24 @@ Find FastAPI deployment blockers before granting AWS access.
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->
+
+## If a FastAPI plan finds a health route, is the image ready to deploy?
+
+The [Deployment Fixer demo](https://sameagolstudios.com/deployment-fixer/demo) includes two stateless FastAPI fixtures with the same `/health` route. One plan is blocked because the supplied Dockerfile picks root and uses Uvicorn reload. Compare the saved evidence with Python 3 from the extracted demo.
+
+```python
+import json
+from pathlib import Path
+
+for case in ("blocked", "supported"):
+    saved = json.loads(Path("fixtures", case, "report.json").read_text())
+    assessment = saved["assessment"]
+    app = assessment["metadata"]["deployment_plan"]["application"]
+    print(case, app["health_path"], app["health_runtime_verified"],
+          saved["verdict"], saved["configuration_gaps"])
+    print([finding["id"] for finding in assessment["findings"]])
+```
+
+Both rows show `/health`, `False` for runtime verification and a missing image URI. The blocked report adds root and reload findings to the mutable-image finding shared by both. Review the Dockerfile first. After an authorized build, capture the exact image identifier and check startup and the health route against that image before considering a deploy. A local plan keeps that follow-up outside the assessment.
+
+[Try both fixtures and inspect their plan reports](https://sameagolstudios.com/deployment-fixer/demo).
