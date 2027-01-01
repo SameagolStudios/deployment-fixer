@@ -167,3 +167,24 @@ for case in ("blocked", "supported"):
 Both rows show `/health`, `False` for runtime verification and a missing image URI. The blocked report adds root and reload findings to the mutable-image finding shared by both. Review the Dockerfile first. After an authorized build, capture the exact image identifier and check startup and the health route against that image before considering a deploy. A local plan keeps that follow-up outside the assessment.
 
 [Try both fixtures and inspect their plan reports](https://sameagolstudios.com/deployment-fixer/demo).
+
+## Which port should a FastAPI deployment plan use when the start command changes?
+
+A health route identifies a path. The process start command identifies the port where the server is expected to listen. The [Deployment Fixer sample](https://sameagolstudios.com/deployment-fixer/demo) shows how to trace that setting before handing off an image.
+
+Run Python 3 beside the extracted fixtures to compare the supplied command and the saved plan.
+
+```python
+import json
+from pathlib import Path
+
+case = Path("fixtures", "supported")
+report = json.loads((case / "report.json").read_text())
+app = report["assessment"]["metadata"]["deployment_plan"]["application"]
+cmd = app["start_command"]
+print(cmd[cmd.index("--port") + 1], app["container_port"], app["health_path"])
+```
+
+Expect `8000 8000 /health`. In a local variant, changing just the command to use port 9000 leaves the proposed container port at 8000 because the Dockerfile still declares `EXPOSE 8000`. Aligning the declaration changes the proposed port to 9000 and leaves the route at `/health`. Review both settings and make sure the health check targets the actual listening port. After an authorized build, test the actual command and route inside that exact image.
+
+[Download the sample service and plan](https://sameagolstudios.com/deployment-fixer/demo).
